@@ -4,6 +4,12 @@ SWE-bench 的 JSONL 有时给不出可复核的测试 oracle：`PASS_TO_PASS` �
 `swe-subset` 用六条只读规则留下同时满足这些条件的实例，并为每条排除记录规则 id 和依据；同一输入两次运行，产物逐字节一致。
 它不执行测试、不构建容器，因此不能证明补丁能跑通，也不能把子集上的分数当作全量 SWE-bench 成绩。
 
+## 快速演示
+
+[查看 CI 检查记录](https://github.com/aidless/swe-subset/actions/workflows/ci.yml)
+
+[观看快速演示（GIF）](docs/demo.gif)
+
 ## 证据边界
 
 | 范围 | 实际覆盖 |
@@ -12,7 +18,7 @@ SWE-bench 的 JSONL 有时给不出可复核的测试 oracle：`PASS_TO_PASS` �
 | 本机 | 只有磁盘上存在 `data/swebench_multimodal_dev.jsonl.gz` 时，`tests/test_real_data.py` 才运行。该测试固定输入 102 行，以及 R1 独立命中 44（空 `PASS_TO_PASS`）。准入条数和仓库分布不固定，以当次 `report.md` 为准。这些数字不是 CI 结果。 |
 | 仓库发布物 | 源码、合成 fixture、测试、本文件、`FAILURE_MODES.md`、MIT 许可证。不含第三方数据集，不含 `subset.jsonl` 等构建产物，不含模型分数。 |
 
-树内测试函数 48 个。无 `data/swebench_multimodal_dev.jsonl.gz` 时跳过 3 个（都在 `tests/test_real_data.py`），因此 CI 执行 45 个。失效模式测试 11 个。合成 fixture 5 行。
+树内测试函数 52 个。无 `data/swebench_multimodal_dev.jsonl.gz` 时跳过 3 个（都在 `tests/test_real_data.py`），因此 CI 执行 49 个。失效模式测试 11 个。合成 fixture 5 行。
 
 上述计数由 `tests/test_readme_claims.py` 对照 pytest 收集结果。对不上就失败。
 
@@ -46,6 +52,7 @@ diff -r out/run-a out/run-b
 `pytest` 只属于测试，不是构建依赖。CI 会从网络安装 pytest。没有网络时，上面的 `build` / `verify` 仍是离线路径，测试步骤不是。
 
 ```bash
+python3 -m pip install --require-hashes -r requirements.ci.lock
 python3 -m pytest -q
 ```
 
